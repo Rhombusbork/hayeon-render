@@ -1,0 +1,29 @@
+{
+ "출력": "C:\\Users\\user\\tools\\imggen\\out\\시험",
+ "그림": [
+  {
+   "이름": "시험_00",
+   "seed": 534836507,
+   "prompt": "photo, 20yo Korean woman, very beautiful, cold elegant face, long fox eyes, faint double eyelids, thick dark brows, small button nose, plump heart lips, small oval face, short chin, full cheeks, pale skin, dark brown C-curl hair, see-through bangs, cool look",
+   "결": {
+    "눈": "long fox eyes, faint double eyelids",
+    "코": "small button nose",
+    "입": "plump heart lips",
+    "얼굴": "small oval face, short chin",
+    "분위기": "cool look"
+   }
+  },
+  {
+   "이름": "시험_01",
+   "seed": 529511124,
+   "prompt": "photo, 20yo Korean woman, very beautiful, cold elegant face, upturned almond cat eyes, low double eyelids, thick dark brows, small high nose, upturned tip, full pink lips, small egg face, full cheeks, pale skin, dark brown C-curl hair, see-through bangs, cool look",
+   "결": {
+    "눈": "upturned almond cat eyes, low double eyelids",
+    "코": "small high nose, upturned tip",
+    "입": "full pink lips",
+    "얼굴": "small egg face",
+    "분위기": "cool look"
+   }
+  }
+ ]
+}
