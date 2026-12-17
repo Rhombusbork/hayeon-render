@@ -1,14 +1,16 @@
-"""4-column numbered grid of a face job. python3 faces/grid.py <job.json> <imgdir> <out.png>"""
-import sys, json, glob
+"""Numbered grid of all PNGs in a folder (sorted). python3 grid.py <dir> <out.png> [cols=4] [title]"""
+import sys, glob
+from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
-job = json.load(open(sys.argv[1], encoding="utf-8")); src = sys.argv[2]
-f = (glob.glob("/usr/share/fonts/truetype/nanum/NanumGothicBold.ttf") or [None])[0]
-font = ImageFont.truetype(f, 30) if f else ImageFont.load_default()
-tw, th = 416, 512; g = job["그림"]
-out = Image.new("RGB", (tw * 4, th * ((len(g) + 3) // 4)), (20, 20, 22)); d = ImageDraw.Draw(out)
-for i, x in enumerate(g):
-    try: im = Image.open(f"{src}/{x['이름']}.png").convert("RGB").resize((tw, th))
-    except OSError: continue
-    X, Y = (i % 4) * tw, (i // 4) * th
-    out.paste(im, (X, Y)); d.rectangle((X, Y, X + 54, Y + 40), fill=(0, 0, 0)); d.text((X + 8, Y + 4), str(i + 1), fill=(255, 230, 120), font=font)
-out.save(sys.argv[3]); print("saved", sys.argv[3])
+fs = sorted(f for f in glob.glob(f"{sys.argv[1]}/*.png") if not f.endswith("_grid.png"))
+cols = int(sys.argv[3]) if len(sys.argv) > 3 else 4; title = sys.argv[4] if len(sys.argv) > 4 else ""
+ft = next(iter(glob.glob("/usr/share/fonts/truetype/nanum/NanumGothicBold.ttf")), None)
+F = ImageFont.truetype(ft, 26) if ft else ImageFont.load_default(); S = ImageFont.truetype(ft, 20) if ft else F
+tw, th, top = 384, 472, (44 if title else 0)
+out = Image.new("RGB", (tw * cols, th * ((len(fs) + cols - 1) // cols) + top), (20, 20, 22)); d = ImageDraw.Draw(out)
+if title: d.text((10, 8), title, fill=(235, 235, 235), font=F)
+for i, f in enumerate(fs):
+    X, Y = (i % cols) * tw, (i // cols) * th + top
+    out.paste(Image.open(f).convert("RGB").resize((tw, th)), (X, Y))
+    d.rectangle((X, Y + th - 30, X + tw, Y + th), fill=(0, 0, 0)); d.text((X + 6, Y + th - 28), Path(f).stem, fill=(255, 230, 120), font=S)
+out.save(sys.argv[2]); print("grid", sys.argv[2], len(fs))

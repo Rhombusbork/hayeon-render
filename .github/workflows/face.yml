@@ -1,5 +1,5 @@
 name: face
-# Face pictures (SDXL, CPU). Push faces/<run>.json and write <run> to faces/now.txt.
+# Face pictures (faces/sdxl.py = ~/tools/kaggle_gpu/sdxl.py, CPU bf16; use mode lightning). Push faces/<run>.json and write <run> to faces/now.txt.
 on:
   push:
     branches: [main]
@@ -16,7 +16,7 @@ jobs:
       - id: p
         run: |
           RUN=$(tr -d '[:space:]' < faces/now.txt)
-          N=$(python3 -c "import json;print(len(json.load(open('faces/$RUN.json',encoding='utf-8'))['그림']))")
+          N=$(python3 -c "import json;j=json.load(open('faces/$RUN.json',encoding='utf-8'));print(len(j['prompts'])*j.get('n',4))")
           echo "run=$RUN" >> $GITHUB_OUTPUT
           echo "idx=$(python3 -c "print(list(range($N)))")" >> $GITHUB_OUTPUT
   draw:
@@ -28,8 +28,8 @@ jobs:
         i: ${{ fromJSON(needs.plan.outputs.idx) }}
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q diffusers transformers accelerate safetensors pillow compel
-      - run: python3 faces/draw.py faces/${{ needs.plan.outputs.run }}.json ${{ matrix.i }} out
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q diffusers transformers accelerate safetensors pillow peft
+      - run: python3 faces/sdxl.py faces/${{ needs.plan.outputs.run }}.json out ${{ matrix.i }}
       - uses: actions/upload-artifact@v4
         with:
           name: f-${{ matrix.i }}
@@ -47,7 +47,7 @@ jobs:
           pattern: f-*
           merge-multiple: true
           path: out
-      - run: mkdir -p 결과 && cp out/*.png 결과/ && python3 faces/grid.py faces/${{ needs.plan.outputs.run }}.json out 결과/격자.png
+      - run: mkdir -p 결과 && cp out/*.png 결과/ && python3 faces/grid.py out 결과/격자.png 4 "${{ needs.plan.outputs.run }}"
       - uses: actions/upload-artifact@v4
         with:
           name: 얼굴결과

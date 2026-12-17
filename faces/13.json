@@ -1,0 +1,12 @@
+{
+ "mode": "lightning",
+ "n": 4,
+ "neg": "cartoon, anime, 3d, doll, plastic skin, deformed, cat ears, headband, watermark, double chin, wide jaw, puffy eyelids",
+ "prompts": [
+  {
+   "name": "013_기본_곁-1",
+   "prompt": "K-pop idol profile photo of a 20-year-old Korean woman, soft K-beauty makeup, big clear eyes with deep double eyelids, dark full brows and lashes, bold features close together, short midface, plump apple cheeks, slim jaw, defined small chin, full lips",
+   "seed": 1130
+  }
+ ]
+}
