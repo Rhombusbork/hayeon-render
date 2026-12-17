@@ -1,0 +1,197 @@
+{
+ "출력": "C:\\Users\\user\\tools\\imggen\\out\\1차",
+ "그림": [
+  {
+   "이름": "1차_00",
+   "seed": 869589436,
+   "prompt": "photo, 20yo Korean woman, very beautiful, cold elegant face, big almond eyes, upturned corners, aegyo-sal, thick dark brows, slim straight nose, small tip, full pink lips, small egg face, full cheeks, pale skin, dark brown C-curl hair, see-through bangs, cool look",
+   "결": {
+    "눈": "big almond eyes, upturned corners, aegyo-sal",
+    "코": "slim straight nose, small tip",
+    "입": "full pink lips",
+    "얼굴": "small egg face",
+    "분위기": "cool look"
+   }
+  },
+  {
+   "이름": "1차_01",
+   "seed": 605242169,
+   "prompt": "photo, 20yo Korean woman, very beautiful, cold elegant face, long fox eyes, faint double eyelids, thick dark brows, slim straight nose, small tip, plump heart lips, small round face, V-line chin, full cheeks, pale skin, dark brown C-curl hair, see-through bangs, aloof chic",
+   "결": {
+    "눈": "long fox eyes, faint double eyelids",
+    "코": "slim straight nose, small tip",
+    "입": "plump heart lips",
+    "얼굴": "small round face, V-line chin",
+    "분위기": "aloof chic"
+   }
+  },
+  {
+   "이름": "1차_02",
+   "seed": 666036844,
+   "prompt": "photo, 20yo Korean woman, very beautiful, cold elegant face, large sharp cat eyes, inner-fold eyelids, thick dark brows, small high nose, upturned tip, full lips, upturned corners, small egg face, full cheeks, pale skin, dark brown C-curl hair, see-through bangs, aloof chic",
+   "결": {
+    "눈": "large sharp cat eyes, inner-fold eyelids",
+    "코": "small high nose, upturned tip",
+    "입": "full lips, upturned corners",
+    "얼굴": "small egg face",
+    "분위기": "aloof chic"
+   }
+  },
+  {
+   "이름": "1차_03",
+   "seed": 216254202,
+   "prompt": "photo, 20yo Korean woman, very beautiful, cold elegant face, upturned almond cat eyes, low double eyelids, thick dark brows, small button nose, full pink lips, small egg face, full cheeks, pale skin, dark brown C-curl hair, see-through bangs, cool look",
+   "결": {
+    "눈": "upturned almond cat eyes, low double eyelids",
+    "코": "small button nose",
+    "입": "full pink lips",
+    "얼굴": "small egg face",
+    "분위기": "cool look"
+   }
+  },
+  {
+   "이름": "1차_04",
+   "seed": 950676745,
+   "prompt": "photo, 20yo Korean woman, very beautiful, cold elegant face, long fox eyes, faint double eyelids, thick dark brows, slim straight nose, small tip, plump heart lips, small round face, V-line chin, full cheeks, pale skin, dark brown C-curl hair, see-through bangs, cool look",
+   "결": {
+    "눈": "long fox eyes, faint double eyelids",
+    "코": "slim straight nose, small tip",
+    "입": "plump heart lips",
+    "얼굴": "small round face, V-line chin",
+    "분위기": "cool look"
+   }
+  },
+  {
+   "이름": "1차_05",
+   "seed": 856467032,
+   "prompt": "photo, 20yo Korean woman, very beautiful, cold elegant face, long fox eyes, faint double eyelids, thick dark brows, small high nose, upturned tip, full lips, upturned corners, small oval face, short chin, full cheeks, pale skin, dark brown C-curl hair, see-through bangs, cold aura",
+   "결": {
+    "눈": "long fox eyes, faint double eyelids",
+    "코": "small high nose, upturned tip",
+    "입": "full lips, upturned corners",
+    "얼굴": "small oval face, short chin",
+    "분위기": "cold aura"
+   }
+  },
+  {
+   "이름": "1차_06",
+   "seed": 698371045,
+   "prompt": "photo, 20yo Korean woman, very beautiful, cold elegant face, upturned almond cat eyes, low double eyelids, thick dark brows, small button nose, plump heart lips, small egg face, full cheeks, pale skin, dark brown C-curl hair, see-through bangs, aloof chic",
+   "결": {
+    "눈": "upturned almond cat eyes, low double eyelids",
+    "코": "small button nose",
+    "입": "plump heart lips",
+    "얼굴": "small egg face",
+    "분위기": "aloof chic"
+   }
+  },
+  {
+   "이름": "1차_07",
+   "seed": 306004377,
+   "prompt": "photo, 20yo Korean woman, very beautiful, cold elegant face, upturned almond cat eyes, low double eyelids, thick dark brows, small high nose, upturned tip, full lips, upturned corners, small round face, V-line chin, full cheeks, pale skin, dark brown C-curl hair, see-through bangs, aloof chic",
+   "결": {
+    "눈": "upturned almond cat eyes, low double eyelids",
+    "코": "small high nose, upturned tip",
+    "입": "full lips, upturned corners",
+    "얼굴": "small round face, V-line chin",
+    "분위기": "aloof chic"
+   }
+  },
+  {
+   "이름": "1차_08",
+   "seed": 234199944,
+   "prompt": "photo, 20yo Korean woman, very beautiful, cold elegant face, big almond eyes, upturned corners, aegyo-sal, thick dark brows, small high nose, upturned tip, full pink lips, small egg face, full cheeks, pale skin, dark brown C-curl hair, see-through bangs, cool look",
+   "결": {
+    "눈": "big almond eyes, upturned corners, aegyo-sal",
+    "코": "small high nose, upturned tip",
+    "입": "full pink lips",
+    "얼굴": "small egg face",
+    "분위기": "cool look"
+   }
+  },
+  {
+   "이름": "1차_09",
+   "seed": 436372654,
+   "prompt": "photo, 20yo Korean woman, very beautiful, cold elegant face, long fox eyes, faint double eyelids, thick dark brows, small button nose, plump heart lips, small oval face, short chin, full cheeks, pale skin, dark brown C-curl hair, see-through bangs, calm refined",
+   "결": {
+    "눈": "long fox eyes, faint double eyelids",
+    "코": "small button nose",
+    "입": "plump heart lips",
+    "얼굴": "small oval face, short chin",
+    "분위기": "calm refined"
+   }
+  },
+  {
+   "이름": "1차_10",
+   "seed": 519921156,
+   "prompt": "photo, 20yo Korean woman, very beautiful, cold elegant face, long fox eyes, faint double eyelids, thick dark brows, slim straight nose, small tip, full pink lips, soft jaw, small chin, full cheeks, pale skin, dark brown C-curl hair, see-through bangs, calm refined",
+   "결": {
+    "눈": "long fox eyes, faint double eyelids",
+    "코": "slim straight nose, small tip",
+    "입": "full pink lips",
+    "얼굴": "soft jaw, small chin",
+    "분위기": "calm refined"
+   }
+  },
+  {
+   "이름": "1차_11",
+   "seed": 558466457,
+   "prompt": "photo, 20yo Korean woman, very beautiful, cold elegant face, long fox eyes, faint double eyelids, thick dark brows, small high nose, upturned tip, full pink lips, small round face, V-line chin, full cheeks, pale skin, dark brown C-curl hair, see-through bangs, cold aura",
+   "결": {
+    "눈": "long fox eyes, faint double eyelids",
+    "코": "small high nose, upturned tip",
+    "입": "full pink lips",
+    "얼굴": "small round face, V-line chin",
+    "분위기": "cold aura"
+   }
+  },
+  {
+   "이름": "1차_12",
+   "seed": 82982131,
+   "prompt": "photo, 20yo Korean woman, very beautiful, cold elegant face, big almond eyes, upturned corners, aegyo-sal, thick dark brows, small high nose, upturned tip, full pink lips, small round face, V-line chin, full cheeks, pale skin, dark brown C-curl hair, see-through bangs, aloof chic",
+   "결": {
+    "눈": "big almond eyes, upturned corners, aegyo-sal",
+    "코": "small high nose, upturned tip",
+    "입": "full pink lips",
+    "얼굴": "small round face, V-line chin",
+    "분위기": "aloof chic"
+   }
+  },
+  {
+   "이름": "1차_13",
+   "seed": 505736119,
+   "prompt": "photo, 20yo Korean woman, very beautiful, cold elegant face, upturned almond cat eyes, low double eyelids, thick dark brows, small button nose, full lips, upturned corners, soft jaw, small chin, full cheeks, pale skin, dark brown C-curl hair, see-through bangs, calm refined",
+   "결": {
+    "눈": "upturned almond cat eyes, low double eyelids",
+    "코": "small button nose",
+    "입": "full lips, upturned corners",
+    "얼굴": "soft jaw, small chin",
+    "분위기": "calm refined"
+   }
+  },
+  {
+   "이름": "1차_14",
+   "seed": 967576896,
+   "prompt": "photo, 20yo Korean woman, very beautiful, cold elegant face, large sharp cat eyes, inner-fold eyelids, thick dark brows, small button nose, full lips, upturned corners, soft jaw, small chin, full cheeks, pale skin, dark brown C-curl hair, see-through bangs, calm refined",
+   "결": {
+    "눈": "large sharp cat eyes, inner-fold eyelids",
+    "코": "small button nose",
+    "입": "full lips, upturned corners",
+    "얼굴": "soft jaw, small chin",
+    "분위기": "calm refined"
+   }
+  },
+  {
+   "이름": "1차_15",
+   "seed": 696482298,
+   "prompt": "photo, 20yo Korean woman, very beautiful, cold elegant face, big almond eyes, upturned corners, aegyo-sal, thick dark brows, small button nose, full lips, upturned corners, small egg face, full cheeks, pale skin, dark brown C-curl hair, see-through bangs, cold aura",
+   "결": {
+    "눈": "big almond eyes, upturned corners, aegyo-sal",
+    "코": "small button nose",
+    "입": "full lips, upturned corners",
+    "얼굴": "small egg face",
+    "분위기": "cold aura"
+   }
+  }
+ ]
+}
