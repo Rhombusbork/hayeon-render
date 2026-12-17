@@ -8,4 +8,5 @@ MakeHuman(CC0) 몸을 MPFB2 + Blender 4.5(Cycles, CPU)로 렌더하는 계산 �
 
 ## 작업 나누기
 - 몸: `render.yml`(bodies/, scripts/가 바뀔 때만). 받기 `./get.sh <이름>`.
-- 얼굴 등 다른 작업은 자기 폴더(`faces/` 등)와 자기 workflow 파일을 따로 두고 `paths:`로 자기 폴더에만 반응하게 한다. Blender 설치는 `scripts/setup.sh`와 같은 캐시 키(`blender-4.5.18-mpfb-cc0-v1`)를 같이 쓴다.
+- 얼굴: `face.yml`(faces/가 바뀔 때만, SDXL CPU, 장마다 러너 하나). 보내기는 작업실 `제안/하연_얼굴2D/만들기/보내기.sh <판>`, 받기 `./get_face.sh <판>`. 점수 모형 가중치는 올리지 않는다(비상업).
+- 그 밖의 작업은 자기 폴더(`faces/` 등)와 자기 workflow 파일을 따로 두고 `paths:`로 자기 폴더에만 반응하게 한다. Blender 설치는 `scripts/setup.sh`와 같은 캐시 키(`blender-4.5.18-mpfb-cc0-v1`)를 같이 쓴다.

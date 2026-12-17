@@ -1,0 +1,55 @@
+name: face
+# Face pictures (SDXL, CPU). Push faces/<run>.json and write <run> to faces/now.txt.
+on:
+  push:
+    branches: [main]
+    paths: ['faces/**', '.github/workflows/face.yml']
+  workflow_dispatch:
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.p.outputs.run }}
+      idx: ${{ steps.p.outputs.idx }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: p
+        run: |
+          RUN=$(tr -d '[:space:]' < faces/now.txt)
+          N=$(python3 -c "import json;print(len(json.load(open('faces/$RUN.json',encoding='utf-8'))['그림']))")
+          echo "run=$RUN" >> $GITHUB_OUTPUT
+          echo "idx=$(python3 -c "print(list(range($N)))")" >> $GITHUB_OUTPUT
+  draw:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        i: ${{ fromJSON(needs.plan.outputs.idx) }}
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q diffusers transformers accelerate safetensors pillow
+      - run: python3 faces/draw.py faces/${{ needs.plan.outputs.run }}.json ${{ matrix.i }} out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: f-${{ matrix.i }}
+          path: out/
+          retention-days: 7
+  grid:
+    needs: [plan, draw]
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -qq fonts-nanum > /dev/null && pip install -q pillow
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: f-*
+          merge-multiple: true
+          path: out
+      - run: mkdir -p 결과 && cp out/*.png 결과/ && python3 faces/grid.py faces/${{ needs.plan.outputs.run }}.json out 결과/격자.png
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 얼굴결과
+          path: 결과/
+          retention-days: 14
