@@ -5,9 +5,9 @@ on:
     paths: ['bodies/**', 'scripts/**', '.github/workflows/render.yml']
   workflow_dispatch:
 env:
-  WEIGHTS: "70_115,72_117,74_117,74_120,76_120"
-  STYLES: "앞배0,앞배0.15,앞배0.3,앞배0.45,앞배0.6"
-  BODIES: bodies/체형4
+  WEIGHTS: "74_두께0,74_두께0.25,74_두께0.5,74_두께0.75,74_두께1"
+  STYLES: "배1,배2,배3,배4,배5"
+  BODIES: bodies/체형5
   OUTFIT: female_casualsuit02,shoes01
 jobs:
   setup:
@@ -29,8 +29,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        w: ${{ fromJSON(vars.ROWS || '["70_115","72_117","74_117","74_120","76_120"]') }}
-        n: ${{ fromJSON(vars.COLS || '["앞배0","앞배0.15","앞배0.3","앞배0.45","앞배0.6"]') }}
+        w: ${{ fromJSON(vars.ROWS || '["74_두께0","74_두께0.25","74_두께0.5","74_두께0.75","74_두께1"]') }}
+        n: ${{ fromJSON(vars.COLS || '["배1","배2","배3","배4","배5"]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/cache/restore@v4
