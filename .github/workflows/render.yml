@@ -1,0 +1,83 @@
+name: render
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+env:
+  WEIGHTS: "63,68,74,80,88"
+  STYLES: "뱃살형,곡선형,상체여리형,균형하체형,하체묵직형"
+  BODIES: bodies/체형3
+  OUTFIT: female_casualsuit02,shoes01
+jobs:
+  setup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - id: c
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/tools
+            ~/.config/blender
+          key: blender-4.5.18-mpfb-cc0-v1
+      - if: steps.c.outputs.cache-hit != 'true'
+        run: bash scripts/setup.sh
+  render:
+    needs: setup
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        w: [63, 68, 74, 80, 88]
+        n: [뱃살형, 곡선형, 상체여리형, 균형하체형, 하체묵직형]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/tools
+            ~/.config/blender
+          key: blender-4.5.18-mpfb-cc0-v1
+      - run: bash scripts/setup.sh
+      - run: |
+          mkdir -p out
+          for v in 정면 옆; do
+            ~/tools/blender/blender -b --python scripts/사람.py -- $BODIES/${{ matrix.w }}_${{ matrix.n }}.npy $v out/${{ matrix.w }}_${{ matrix.n }}_$v.png 24 $OUTFIT 28 > /dev/null
+          done
+          ls out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: r-${{ strategy.job-index }}
+          path: out/
+          retention-days: 7
+  collect:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache/restore@v4
+        with:
+          path: |
+            ~/tools
+            ~/.config/blender
+          key: blender-4.5.18-mpfb-cc0-v1
+      - run: bash scripts/setup.sh
+      - run: sudo apt-get install -y -qq fonts-nanum fonts-nanum-extra > /dev/null && pip install -q pillow numpy
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: r-*
+          merge-multiple: true
+          path: out
+      - run: |
+          export FONT_R=$(fc-list | grep -m1 -E "NanumSquareR|NanumGothic\.ttf" | cut -d: -f1)
+          export FONT_B=$(fc-list | grep -m1 -E "NanumSquareB|NanumGothicBold\.ttf" | cut -d: -f1)
+          mkdir -p 결과
+          python3 scripts/모으기.py out $BODIES/치수.json $WEIGHTS $STYLES 결과/모음.png
+          ~/tools/blender/blender -b --python scripts/옷파일.py -- $BODIES 결과/몸_옷.blend $OUTFIT $STYLES $WEIGHTS 2>&1 | grep -E "저장|Error" || true
+          ls -la 결과
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 결과
+          path: 결과/
+          retention-days: 14
