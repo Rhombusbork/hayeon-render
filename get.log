@@ -1,0 +1,5 @@
+./get.sh: line 3: 이름=체형비교3: command not found
+./get.sh: line 6: 상태=0: command not found
+./get.sh: line 8: ~/novel_project/제안/하연_살찐몸/${이름}_모음.png: bad substitution
+./get.sh: line 10: /mnt/c/Users/user/Documents/하연/${이름}_옷.blend: bad substitution
+./get.sh: line 12: [reflection.assembly]::loadwithpartialname('System.Windows.Forms')|Out-Null; \$n=New-Object System.Windows.Forms.NotifyIcon; \$n.Icon=[System.Drawing.SystemIcons]::Information; \$n.Visible=\$true; \$n.ShowBalloonTip(8000,'하연 렌더','${이름} 끝 (상태 ${상태})','Info'); Start-Sleep 9: bad substitution

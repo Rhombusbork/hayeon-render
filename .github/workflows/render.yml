@@ -2,6 +2,7 @@ name: render
 on:
   push:
     branches: [main]
+    paths: ['bodies/**', 'scripts/**', '.github/workflows/render.yml']
   workflow_dispatch:
 env:
   WEIGHTS: "63,68,74,80,88"
