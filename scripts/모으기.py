@@ -13,12 +13,12 @@ for r, w in enumerate(무게들):
     d.rectangle([0, y, out.width, y + th + hd - 1], fill=(240, 237, 235) if r % 2 == 0 else (226, 221, 218))   # 줄마다 바탕을 번갈아
     d.line([0, y, out.width, y], fill=(150, 140, 140), width=4)
     d.text((14, y + hd + th // 2 - 44), f'{w}kg', font=fb, fill=(50, 44, 46)); d.text((14, y + hd + th // 2 - 10), f'BMI {w / 1.67 ** 2:.1f}', font=f, fill=(90, 82, 85))
-    d.text((14, y + hd + th // 2 + 18), '공복 기준', font=f, fill=(90, 82, 85))
+    d.text((14, y + hd + th // 2 + 18), '(공복 몸무게)', font=f, fill=(90, 82, 85)); d.text((14, y + hd + th // 2 + 44), '배: 먹은 상태', font=f, fill=(90, 82, 85))
     for c, n in enumerate(열):
         m = 치수[f'{w}_{n}']; x = L + c * tw * 2
         if c: d.line([x, y, x, y + th + hd], fill=(205, 198, 196), width=2)
         d.text((x + 10, y + 6), f"{n}  가슴 {m['가슴']:.0f}/밑 {m['밑가슴']:.0f} ({round(m['밑가슴'] / 5) * 5}{컵(m['가슴'] - m['밑가슴'])})", font=f, fill=(50, 44, 46))
-        허 = f"허리 {m['허리']:.0f}" + (f"(공복 {m['공복허리']:.0f})" if '공복허리' in m else '')
+        허 = f"허리 {m['허리']:.0f}" + (f"(빈속 {m['공복허리']:.0f})" if '공복허리' in m else '')
         d.text((x + 10, y + 36), f"{허} · 엉덩이 {m['엉덩이']:.0f} · 허벅지 {m['허벅지']:.0f}", font=f, fill=(90, 82, 85))
         for j, v in enumerate(['정면', '옆']):
             p = os.path.join(R, f'{w}_{n}_{v}.png')
