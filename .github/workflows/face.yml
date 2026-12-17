@@ -28,7 +28,7 @@ jobs:
         i: ${{ fromJSON(needs.plan.outputs.idx) }}
     steps:
       - uses: actions/checkout@v4
-      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q diffusers transformers accelerate safetensors pillow
+      - run: pip install -q torch --index-url https://download.pytorch.org/whl/cpu && pip install -q diffusers transformers accelerate safetensors pillow compel
       - run: python3 faces/draw.py faces/${{ needs.plan.outputs.run }}.json ${{ matrix.i }} out
       - uses: actions/upload-artifact@v4
         with:
