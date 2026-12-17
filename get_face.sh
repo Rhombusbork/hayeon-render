@@ -1,9 +1,9 @@
 #!/bin/bash
 # Wait for the face run of <run>, fetch: grid → novel_project/사진/얼굴/얼굴_<run>.png, singles → C:\Users\user\tools\imggen\out\<run>\, open, notify.
-# nohup ./get_face.sh <run> > get_face_<run>.log 2>&1 &
+# nohup ./get_face.sh <run> [run id] > get_face_<run>.log 2>&1 &
 # Polls once a minute (gh run watch dies on API rate limits); notifies only after the run really ends.
 cd "$(dirname "$0")"; RUN=$1; sleep 20
-ID=""; until [ -n "$ID" ]; do
+ID=$2; until [ -n "$ID" ]; do
   ID=$(gh run list -w face -L20 --json databaseId,displayTitle -q "[.[]|select(.displayTitle|startswith(\"얼굴 $RUN \"))][0].databaseId" 2>/dev/null); [ -n "$ID" ] || sleep 60; done
 until [ "$(gh run view "$ID" --json status -q .status 2>/dev/null)" = "completed" ]; do sleep 60; done
 CONC=$(gh run view "$ID" --json conclusion -q .conclusion)
