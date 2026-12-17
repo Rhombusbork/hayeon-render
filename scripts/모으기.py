@@ -2,7 +2,7 @@
 import sys, json, os
 from PIL import Image, ImageDraw, ImageFont
 R, J, W, N, OUT = sys.argv[1:6]
-치수 = json.load(open(J, encoding="utf-8")); 무게들 = [int(x) for x in W.split(",")]; 열 = N.split(",")
+치수 = json.load(open(J, encoding="utf-8")); 무게들 = W.split(","); 열 = N.split(",")
 f = ImageFont.truetype(os.environ.get("FONT_R", "/usr/share/fonts/truetype/nanum/NanumSquareR.ttf"), 20)
 fb = ImageFont.truetype(os.environ.get("FONT_B", "/usr/share/fonts/truetype/nanum/NanumSquareB.ttf"), 24)
 컵 = lambda d: 'AA A B C D E F G H I J K L'.split()[max(0, min(12, round((d - 7.5) / 2.5)))]
@@ -12,7 +12,7 @@ for r, w in enumerate(무게들):
     y = r * (th + hd)
     d.rectangle([0, y, out.width, y + th + hd - 1], fill=(240, 237, 235) if r % 2 == 0 else (226, 221, 218))   # 줄마다 바탕을 번갈아
     d.line([0, y, out.width, y], fill=(150, 140, 140), width=4)
-    d.text((14, y + hd + th // 2 - 44), f'{w}kg', font=fb, fill=(50, 44, 46)); d.text((14, y + hd + th // 2 - 10), f'BMI {w / 1.67 ** 2:.1f}', font=f, fill=(90, 82, 85))
+    kg = float(w.split('_')[0]); d.text((14, y + hd + th // 2 - 44), f'{kg:g}kg', font=fb, fill=(50, 44, 46)); d.text((14, y + hd + th // 2 - 10), f'BMI {kg / 1.67 ** 2:.1f}' + (f' · 엉{w.split("_")[1]}' if '_' in w else ''), font=f, fill=(90, 82, 85))
     d.text((14, y + hd + th // 2 + 18), '(공복 몸무게)', font=f, fill=(90, 82, 85)); d.text((14, y + hd + th // 2 + 44), '배: 먹은 상태', font=f, fill=(90, 82, 85))
     for c, n in enumerate(열):
         m = 치수[f'{w}_{n}']; x = L + c * tw * 2
