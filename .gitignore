@@ -6,3 +6,5 @@ out/
 get_face.log
 렌더받음/
 렌더모음/
+받음_얼굴_*/
+get_face_*.log
